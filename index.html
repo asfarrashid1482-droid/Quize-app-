@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora ToDo Quiz | Timed English Quiz &amp; Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Unique Cosmic Aurora + Geometric Mesh Background -->
+    <div class="bg-canvas" aria-hidden="true">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div class="app-shell">
+        <!-- Top Header -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">
+                    <span class="brand-spark"></span>
+                </div>
+                <div>
+                    <h1 class="brand-title">Aurora ToDo Quiz</h1>
+                    <p class="brand-subtitle">15 English Questions &middot; 30s Timer &middot; Study Planner</p>
+                </div>
+            </div>
+
+            <div id="userControls" class="user-controls hidden">
+                <div class="user-chip">
+                    <span id="userAvatar" class="user-avatar">U</span>
+                    <div class="user-meta">
+                        <span id="userNameDisplay" class="user-name">Learner</span>
+                        <span id="userEmailDisplay" class="user-email">user@example.com</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm">Sign Out</button>
+            </div>
+        </header>
+
+        <!-- Authentication View -->
+        <main id="authSection" class="auth-section">
+            <div class="auth-layout">
+                <section class="auth-hero glass-card">
+                    <span class="pill-badge">Firebase Auth + Cloud Results</span>
+                    <h2>Challenge your mind.<br>Organize your study flow.</h2>
+                    <p class="hero-copy">
+                        Take a curated 15-question English quiz with 3 focused options per question and a live 30-second countdown timer, then track your progress and study tasks in one place.
+                    </p>
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <span class="feature-num">15</span>
+                            <span class="feature-label">English Questions</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-num">30s</span>
+                            <span class="feature-label">Timer Per Question</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-num">3</span>
+                            <span class="feature-label">Options Each</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="auth-card glass-card">
+                    <div class="auth-tabs" role="tablist">
+                        <button id="tabLogin" type="button" class="auth-tab active" role="tab" aria-selected="true">Sign In</button>
+                        <button id="tabSignup" type="button" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+                    </div>
+
+                    <form id="authForm" class="auth-form" novalidate>
+                        <div id="nameFieldGroup" class="form-group hidden">
+                            <label for="authName">Full Name</label>
+                            <input id="authName" type="text" placeholder="e.g. Ayesha Khan" autocomplete="name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authEmail">Email Address</label>
+                            <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authPassword">Password</label>
+                            <input id="authPassword" type="password" placeholder="Minimum 6 characters" autocomplete="current-password" required>
+                        </div>
+
+                        <div id="authError" class="alert alert-error hidden" role="alert"></div>
+
+                        <button id="authSubmitBtn" type="submit" class="btn btn-primary btn-full">
+                            Sign In to Dashboard
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </main>
+
+        <!-- Main Authenticated Workspace -->
+        <main id="dashboardSection" class="dashboard-section hidden">
+            <!-- Navigation Tabs -->
+            <nav class="workspace-nav" aria-label="Workspace sections">
+                <button type="button" class="nav-pill active" data-view="quiz">
+                    <span class="nav-dot"></span> Quiz Arena (15)
+                </button>
+                <button type="button" class="nav-pill" data-view="todo">
+                    <span class="nav-dot"></span> Study To-Do <span id="todoCountBadge" class="count-badge">0</span>
+                </button>
+                <button type="button" class="nav-pill" data-view="history">
+                    <span class="nav-dot"></span> Saved Results <span id="historyCountBadge" class="count-badge">0</span>
+                </button>
+            </nav>
+
+            <!-- VIEW 1: QUIZ ARENA -->
+            <section id="quizView" class="workspace-view">
+                <!-- Quiz Start Screen -->
+                <div id="quizStartPanel" class="glass-card quiz-intro">
+                    <div class="intro-header">
+                        <span class="pill-badge">Ready for Challenge</span>
+                        <h2>General Knowledge &amp; Tech English Quiz</h2>
+                        <p>
+                            Answer 15 thoughtfully selected English questions across Science, Tech, Geography, History, Literature, and Logic. Each question has <strong>3 options</strong> and a strict <strong>30-second</strong> timer.
+                        </p>
+                    </div>
+
+                    <div class="quiz-rules-grid">
+                        <div class="rule-card">
+                            <span class="rule-title">15 Questions</span>
+                            <span class="rule-desc">Diverse English topics</span>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-title">30 Seconds Each</span>
+                            <span class="rule-desc">Auto-locks when timer ends</span>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-title">3 Options (A/B/C)</span>
+                            <span class="rule-desc">Fast, focused choices</span>
+                        </div>
+                        <div class="rule-card">
+                            <span class="rule-title">Cloud Saved</span>
+                            <span class="rule-desc">Results stored in Firebase</span>
+                        </div>
+                    </div>
+
+                    <div class="intro-actions">
+                        <button id="startQuizBtn" type="button" class="btn btn-primary btn-lg">
+                            Start 15-Question Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Quiz Screen -->
+                <div id="quizActivePanel" class="glass-card quiz-active hidden">
+                    <div class="quiz-hud">
+                        <div class="hud-left">
+                            <span id="questionCategory" class="category-chip">Category</span>
+                            <div class="progress-label">
+                                Question <strong id="questionNumber">1</strong> of <span id="questionTotal">15</span>
+                            </div>
+                        </div>
+
+                        <!-- 30s Circular Countdown Timer -->
+                        <div id="timerBox" class="timer-ring-wrap" aria-live="polite">
+                            <svg class="timer-svg" viewBox="0 0 64 64">
+                                <circle class="timer-track" cx="32" cy="32" r="27"></circle>
+                                <circle id="timerProgress" class="timer-progress" cx="32" cy="32" r="27"></circle>
+                            </svg>
+                            <div class="timer-value">
+                                <span id="timerSeconds">30</span>
+                                <small>sec</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="linear-progress-track">
+                        <div id="quizProgressBar" class="linear-progress-fill" style="width: 6.66%"></div>
+                    </div>
+
+                    <h2 id="questionText" class="question-text">Question text loads here</h2>
+
+                    <div id="optionsContainer" class="options-list">
+                        <!-- 3 Option buttons injected dynamically -->
+                    </div>
+
+                    <div id="questionFeedback" class="question-feedback hidden">
+                        <div id="feedbackBadge" class="feedback-badge"></div>
+                        <p id="feedbackExplanation" class="feedback-explanation"></p>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <div class="live-score">Score: <strong id="liveScore">0</strong></div>
+                        <button id="nextQuestionBtn" type="button" class="btn btn-primary hidden">
+                            Next Question &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results Screen -->
+                <div id="quizResultPanel" class="glass-card quiz-results hidden">
+                    <div class="result-hero">
+                        <div class="score-orb">
+                            <span id="resultPercent" class="score-percent">0%</span>
+                            <span id="resultFraction" class="score-fraction">0 / 15</span>
+                        </div>
+                        <div class="result-summary">
+                            <span id="resultBadge" class="pill-badge">Quiz Complete</span>
+                            <h2 id="resultHeadline">Great Effort!</h2>
+                            <p id="saveStatusText" class="save-status">Saving your result to Firebase...</p>
+                        </div>
+                    </div>
+
+                    <div class="result-stats-grid">
+                        <div class="stat-box stat-correct">
+                            <span id="statCorrect" class="stat-val">0</span>
+                            <span class="stat-lbl">Correct</span>
+                        </div>
+                        <div class="stat-box stat-wrong">
+                            <span id="statWrong" class="stat-val">0</span>
+                            <span class="stat-lbl">Incorrect</span>
+                        </div>
+                        <div class="stat-box stat-timeout">
+                            <span id="statTimeout" class="stat-val">0</span>
+                            <span class="stat-lbl">Timed Out</span>
+                        </div>
+                        <div class="stat-box stat-time">
+                            <span id="statTimeSpent" class="stat-val">0s</span>
+                            <span class="stat-lbl">Time Taken</span>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="retakeQuizBtn" type="button" class="btn btn-primary">Retake Quiz</button>
+                        <button id="viewHistoryBtn" type="button" class="btn btn-ghost">View Saved History</button>
+                    </div>
+
+                    <div class="review-section">
+                        <h3>Answer Review</h3>
+                        <div id="answerReviewList" class="review-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: STUDY TO-DO PLANNER -->
+            <section id="todoView" class="workspace-view hidden">
+                <div class="glass-card todo-card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Study &amp; Quiz To-Do List</h2>
+                            <p>Plan your study goals and track topics before or after taking quizzes.</p>
+                        </div>
+                        <div class="todo-filters">
+                            <button type="button" class="filter-chip active" data-filter="all">All</button>
+                            <button type="button" class="filter-chip" data-filter="active">Pending</button>
+                            <button type="button" class="filter-chip" data-filter="completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <form id="todoForm" class="todo-form">
+                        <input id="todoInput" type="text" placeholder="Add a study task (e.g. Review Physics formulas)..." required maxlength="120">
+                        <select id="todoTag" aria-label="Task category">
+                            <option value="Quiz Prep">Quiz Prep</option>
+                            <option value="Study">Study</option>
+                            <option value="Revision">Revision</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Add Task</button>
+                    </form>
+
+                    <div id="todoList" class="todo-list"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: SAVED QUIZ HISTORY -->
+            <section id="historyView" class="workspace-view hidden">
+                <div class="glass-card history-card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Saved Quiz Results</h2>
+                            <p>Your past quiz attempts retrieved from Firebase Database.</p>
+                        </div>
+                        <button id="refreshHistoryBtn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+                    </div>
+
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase SDK v8 (Exact CDNs provided) -->
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Application Scripts (deferred to execute in order after Firebase SDKs) -->
+    <script defer src="database.js"></script>
+    <script defer src="login.js"></script>
+    <script defer src="questions.js"></script>
+    <script defer src="app.js"></script>
+</body>
+
+</html>
