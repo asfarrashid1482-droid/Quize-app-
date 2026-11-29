@@ -720,6 +720,9 @@ function renderQuizHistory() {
         statsSpan.className = "history-meta";
         statsSpan.textContent = "Correct: " + entry.correctCount + " | Wrong: " + entry.wrongCount + " | Timed out: " + entry.timedOutCount + " | " + entry.timeSpentSeconds + "s";
 
+        var rightBottom = document.createElement("div");
+        rightBottom.className = "history-right-bottom";
+
         var sourceSpan = document.createElement("span");
         sourceSpan.className = "tag-pill";
         sourceSpan.textContent = entry.source === "firebase" ? "Firebase Cloud" : "Local Cache";
@@ -736,9 +739,11 @@ function renderQuizHistory() {
             });
         })(targetId);
 
+        rightBottom.appendChild(sourceSpan);
+        rightBottom.appendChild(delBtn);
+
         right.appendChild(statsSpan);
-        right.appendChild(sourceSpan);
-        right.appendChild(delBtn);
+        right.appendChild(rightBottom);
 
         card.appendChild(left);
         card.appendChild(right);

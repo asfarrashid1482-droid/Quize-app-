@@ -29,6 +29,8 @@ body {
     margin: 0;
     padding: 0;
     min-height: 100%;
+    width: 100%;
+    overflow-x: hidden;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--text-primary);
     background-color: var(--bg-deep);
@@ -1102,6 +1104,12 @@ body {
     flex-shrink: 0;
 }
 
+.history-right-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .empty-state {
     text-align: center;
     padding: 36px 20px;
@@ -1111,11 +1119,12 @@ body {
 }
 
 /* ===========================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
    =========================== */
 @media (max-width: 880px) {
     .auth-layout {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .quiz-rules-grid,
@@ -1124,11 +1133,112 @@ body {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .app-shell {
-        padding: 16px 14px 40px;
+        padding: 12px 10px 48px;
     }
 
+    /* Topbar Header */
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+
+    .brand-title {
+        font-size: 1.15rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.74rem;
+    }
+
+    .user-controls {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .user-chip {
+        flex: 1;
+        min-width: 0;
+        max-width: calc(100% - 90px);
+        padding: 4px 10px 4px 4px;
+        gap: 8px;
+    }
+
+    .user-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+
+    .user-meta {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .user-name {
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-email {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #logoutBtn {
+        flex-shrink: 0;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+    }
+
+    /* Navigation Tabs */
+    .workspace-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .nav-pill {
+        padding: 8px 4px;
+        font-size: 0.76rem;
+        justify-content: center;
+        text-align: center;
+        border-radius: 10px;
+        gap: 4px;
+    }
+
+    .nav-dot {
+        display: none;
+    }
+
+    .count-badge {
+        padding: 1px 5px;
+        font-size: 0.66rem;
+    }
+
+    /* Glass Cards Padding */
     .auth-hero,
     .auth-card,
     .quiz-intro,
@@ -1136,16 +1246,297 @@ body {
     .quiz-results,
     .todo-card,
     .history-card {
-        padding: 22px 18px;
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    /* Auth Screen */
+    .auth-hero h2 {
+        font-size: 1.45rem;
+        margin: 10px 0 8px;
+    }
+
+    .hero-copy {
+        font-size: 0.86rem;
+        margin-bottom: 18px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .feature-item {
+        padding: 10px 6px;
+        text-align: center;
+    }
+
+    .feature-num {
+        font-size: 1.2rem;
+    }
+
+    .feature-label {
+        font-size: 0.68rem;
+    }
+
+    /* Quiz Intro */
+    .intro-header h2 {
+        font-size: 1.35rem;
+        margin: 8px 0;
+    }
+
+    .intro-header p {
+        font-size: 0.86rem;
+    }
+
+    .quiz-rules-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 16px 0;
+    }
+
+    .rule-card {
+        padding: 12px 10px;
+    }
+
+    .rule-title {
+        font-size: 0.86rem;
+    }
+
+    .rule-desc {
+        font-size: 0.72rem;
+    }
+
+    .intro-actions .btn-lg {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 0.95rem;
+    }
+
+    /* Quiz Active HUD */
+    .quiz-hud {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .category-chip {
+        padding: 3px 9px;
+        font-size: 0.72rem;
+    }
+
+    .progress-label {
+        font-size: 0.8rem;
+    }
+
+    .timer-ring-wrap {
+        width: 52px;
+        height: 52px;
+    }
+
+    .timer-value span {
+        font-size: 0.98rem;
+    }
+
+    .timer-value small {
+        font-size: 0.55rem;
+    }
+
+    .question-text {
+        font-size: 1.08rem;
+        line-height: 1.38;
+        margin: 0 0 16px;
+    }
+
+    /* Option Buttons */
+    .options-list {
+        gap: 10px;
+    }
+
+    .option-btn {
+        padding: 12px 12px;
+        gap: 10px;
+        font-size: 0.88rem;
+    }
+
+    .option-letter {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 0.82rem;
+        border-radius: 8px;
+    }
+
+    .quiz-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .quiz-footer .btn {
+        width: 100%;
+    }
+
+    /* Quiz Results Screen */
+    .result-hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .score-orb {
+        width: 110px;
+        height: 110px;
+        margin: 0 auto;
+    }
+
+    .score-percent {
+        font-size: 1.7rem;
+    }
+
+    .result-summary h2 {
+        font-size: 1.35rem;
+        margin: 6px 0 4px;
+    }
+
+    .result-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .stat-box {
+        padding: 12px 10px;
+        text-align: center;
+    }
+
+    .stat-val {
+        font-size: 1.35rem;
+    }
+
+    .result-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .result-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Section Head (History & Todo) */
+    .section-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+        font-size: 1.3rem;
+    }
+
+    .section-head > div:last-child {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+    }
+
+    .section-head > div:last-child .btn {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    /* History Items - Perfectly Stacked for Mobile */
+    .history-item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .history-item > div:first-child {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .history-score {
+        font-size: 1.15rem;
+    }
+
+    .history-item > div:first-child .history-meta {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+    }
+
+    .history-right {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .history-right > span.history-meta {
+        font-size: 0.78rem;
+        line-height: 1.4;
+        color: var(--text-secondary);
+        display: block;
+        width: 100%;
+        word-break: break-word;
+    }
+
+    .history-right-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    /* To-Do Form & Filters */
+    .todo-filters {
+        width: 100%;
+        display: flex;
+        gap: 6px;
+    }
+
+    .filter-chip {
+        flex: 1;
+        text-align: center;
+        padding: 6px 4px;
+        font-size: 0.76rem;
     }
 
     .todo-form {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
     }
 
-    .quiz-rules-grid,
-    .result-stats-grid,
-    .feature-grid {
-        grid-template-columns: 1fr;
+    .todo-form input,
+    .todo-form select,
+    .todo-form button {
+        width: 100%;
+    }
+
+    .todo-item {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .todo-text {
+        font-size: 0.86rem;
+    }
+
+    .btn-delete {
+        padding: 6px 10px;
+        font-size: 0.76rem;
     }
 }
