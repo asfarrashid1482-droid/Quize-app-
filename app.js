@@ -91,6 +91,7 @@ var filterChips = document.querySelectorAll(".filter-chip");
 
 var historyList = document.getElementById("historyList");
 var refreshHistoryBtn = document.getElementById("refreshHistoryBtn");
+var clearAllHistoryBtn = document.getElementById("clearAllHistoryBtn");
 
 // -------------------------
 // Login & Signup functions
@@ -713,21 +714,70 @@ function renderQuizHistory() {
         left.appendChild(dateEl);
 
         var right = document.createElement("div");
-        right.className = "history-meta";
+        right.className = "history-right";
 
         var statsSpan = document.createElement("span");
+        statsSpan.className = "history-meta";
         statsSpan.textContent = "Correct: " + entry.correctCount + " | Wrong: " + entry.wrongCount + " | Timed out: " + entry.timedOutCount + " | " + entry.timeSpentSeconds + "s";
 
         var sourceSpan = document.createElement("span");
         sourceSpan.className = "tag-pill";
         sourceSpan.textContent = entry.source === "firebase" ? "Firebase Cloud" : "Local Cache";
 
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-delete";
+        delBtn.innerHTML = "🗑️ Delete";
+        var targetId = entry.id || entry.createdAtMs;
+        (function (idToDelete) {
+            delBtn.addEventListener("click", function (evt) {
+                evt.stopPropagation();
+                handleDeleteResult(idToDelete);
+            });
+        })(targetId);
+
         right.appendChild(statsSpan);
         right.appendChild(sourceSpan);
+        right.appendChild(delBtn);
 
         card.appendChild(left);
         card.appendChild(right);
         historyList.appendChild(card);
+    }
+}
+
+function handleDeleteResult(resultId) {
+    if (!currentUser) {
+        return;
+    }
+    if (!confirm("Are you sure you want to delete this quiz result?")) {
+        return;
+    }
+
+    var remaining = [];
+    for (var i = 0; i < quizHistory.length; i++) {
+        var currId = quizHistory[i].id || quizHistory[i].createdAtMs;
+        if (currId !== resultId && quizHistory[i].id !== resultId) {
+            remaining.push(quizHistory[i]);
+        }
+    }
+    quizHistory = remaining;
+    renderQuizHistory();
+    deleteQuizResultFromDb(currentUser.uid, resultId);
+}
+
+function handleClearAllHistory() {
+    if (!currentUser) {
+        return;
+    }
+    if (!quizHistory || quizHistory.length === 0) {
+        alert("No saved results to delete.");
+        return;
+    }
+    if (confirm("Are you sure you want to delete all saved quiz results?")) {
+        quizHistory = [];
+        renderQuizHistory();
+        clearAllQuizResultsFromDb(currentUser.uid);
     }
 }
 
@@ -779,6 +829,9 @@ function setupApp() {
     }
 
     refreshHistoryBtn.addEventListener("click", refreshQuizHistory);
+    if (clearAllHistoryBtn) {
+        clearAllHistoryBtn.addEventListener("click", handleClearAllHistory);
+    }
 
     switchAuthMode("login");
 

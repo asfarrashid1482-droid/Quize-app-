@@ -284,7 +284,10 @@
                             <h2>Saved Quiz Results</h2>
                             <p>Your past quiz attempts retrieved from Firebase Database.</p>
                         </div>
-                        <button id="refreshHistoryBtn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button id="clearAllHistoryBtn" type="button" class="btn btn-delete btn-sm" title="Delete all saved quiz results">Clear All History</button>
+                            <button id="refreshHistoryBtn" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+                        </div>
                     </div>
 
                     <div id="historyList" class="history-list"></div>
@@ -299,10 +302,10 @@
     <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
     <!-- Application Scripts (deferred to execute in order after Firebase SDKs) -->
-    <script defer src="database.js"></script>
-    <script defer src="login.js"></script>
-    <script defer src="questions.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="database.js?v=2"></script>
+    <script defer src="login.js?v=2"></script>
+    <script defer src="questions.js?v=2"></script>
+    <script defer src="app.js?v=2"></script>
 </body>
 
 </html>

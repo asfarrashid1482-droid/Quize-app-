@@ -105,6 +105,43 @@ function loadQuizResultsFromDb(uid) {
     });
 }
 
+function deleteQuizResultFromDb(uid, resultId) {
+    var localKey = "quiz_results_" + uid;
+    var list = readLocalList(localKey);
+    var updated = [];
+
+    for (var i = 0; i < list.length; i++) {
+        var currId = list[i].id || list[i].createdAtMs;
+        if (currId !== resultId && list[i].id !== resultId) {
+            updated.push(list[i]);
+        }
+    }
+    writeLocalList(localKey, updated);
+
+    if (!resultId || String(resultId).indexOf("local_") === 0 || typeof resultId === "number") {
+        return Promise.resolve();
+    }
+
+    return firestoreDb.collection("quizResults").doc(resultId).delete().catch(function (err) {
+        console.log("Could not delete quiz result from Firestore:", err);
+    });
+}
+
+function clearAllQuizResultsFromDb(uid) {
+    var localKey = "quiz_results_" + uid;
+    writeLocalList(localKey, []);
+
+    return firestoreDb.collection("quizResults").where("uid", "==", uid).get().then(function (snapshot) {
+        var batch = firestoreDb.batch();
+        snapshot.forEach(function (doc) {
+            batch.delete(doc.ref);
+        });
+        return batch.commit();
+    }).catch(function (err) {
+        console.log("Could not clear all quiz results from Firestore:", err);
+    });
+}
+
 function loadTodosFromDb(uid) {
     var localKey = "todos_" + uid;
 
